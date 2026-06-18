@@ -1,0 +1,364 @@
+/* ============================================================
+   AURÉLIA Méridian — light editorial scroll experience
+   ============================================================ */
+
+:root {
+  /* Light editorial palette (blends with the studio footage) */
+  --bg:            #F7F5F2;   /* soft warm off-white page (white-studio blend) */
+  --bg-studio:     #d8d8d6;   /* approx studio grey (canvas fill fallback; JS samples real) */
+  --ink:           #15120d;   /* warm near-black — headings */
+  --ink-body:      #4a4339;   /* warm dark grey — body copy */
+  --label:         #8a7c66;   /* muted bronze-grey — labels */
+  --accent:        #B07A3B;   /* bronze */
+  --accent-bright: #D39A5A;   /* amber highlight */
+  --hairline:      rgba(21, 18, 13, 0.14);
+
+  /* Dark band (stats) — uses the reserved dark palette */
+  --dark:          #050505;
+  --dark-2:        #121212;
+  --on-dark:       #F6F2EA;
+  --on-dark-muted: #B5A89A;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Subtle film grain over everything for analog warmth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 1. Loader ---------- */
+#loader {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.8s var(--ease);
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loader-inner { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--ink);
+}
+#loader-bar {
+  width: min(34vw, 280px); height: 1px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+#loader-bar-fill {
+  display: block; height: 100%; width: 0%;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+#loader-percent {
+  font-size: 0.7rem; letter-spacing: 0.3em;
+  color: var(--label); text-transform: uppercase;
+}
+
+/* ---------- 2. Header ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 20;
+  padding: 1.8rem clamp(1.4rem, 5vw, 4rem);
+  transition: color 0.5s var(--ease);
+}
+.site-header nav {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.site-header .logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 600;
+  letter-spacing: 0.3em; text-indent: 0.3em;
+  color: #1a1a1a;
+}
+/* One clean bar: logo left, links + Reserve grouped right, all vertically centred */
+.nav-right { display: flex; align-items: center; gap: 2.6rem; }
+.nav-links {
+  display: flex; align-items: center; gap: 2.4rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 600; color: #1a1a1a; opacity: 0.82;
+  transition: opacity 0.3s, color 0.3s;
+}
+.nav-links a:hover { opacity: 1; color: var(--accent); }
+.nav-cta {
+  font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 600; color: #1a1a1a; padding: 0.55rem 1.2rem;
+  border: 1px solid #1a1a1a; border-radius: 100px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.nav-cta:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* ---------- 3. Hero ---------- */
+.hero-standalone {
+  position: relative; z-index: 7;
+  height: 100vh; width: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--bg);
+  text-align: center;
+  padding: 0 6vw;
+}
+.hero-content { will-change: transform, opacity; }
+.hero-label {
+  display: block; margin-bottom: 2.2rem;
+}
+.hero-heading {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(4.5rem, 17vw, 18rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+.hero-heading .word { display: inline-block; }
+.hero-heading .char {
+  display: inline-block; will-change: transform, opacity;
+}
+.hero-tagline {
+  margin-top: 2rem;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-weight: 300;
+  color: var(--ink-body);
+  letter-spacing: 0.01em;
+}
+.scroll-indicator {
+  position: absolute; bottom: 2.6rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+  font-size: 0.66rem; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--label);
+}
+.scroll-arrow {
+  width: 1px; height: 46px;
+  background: linear-gradient(var(--accent), transparent);
+  animation: scrollPulse 2.2s var(--ease) infinite;
+}
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  40% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  60% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+/* ---------- 4. Canvas ---------- */
+.canvas-wrap {
+  position: fixed; inset: 0; z-index: 1;
+  clip-path: circle(0% at 50% 50%);
+  will-change: clip-path;
+}
+#canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- 4b. Vignette — feathers the video edges into the page ----------
+   Layering (body level): canvas(1) < vignette(2) < marquee(3) < stats-veil(4)
+   < scroll-container(5) < hero(7). Section TEXT stays above every backdrop. */
+#vignette {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  /* Dissolve the video's rectangular edges into the page on all four sides so the
+     cool studio-grey footage never clashes with the warm page background. The four
+     linear fades guarantee every edge + corner reaches the page colour; the radial
+     softens the periphery organically around the centred product. */
+  background:
+    linear-gradient(to right,  var(--bg), transparent 30%),
+    linear-gradient(to left,   var(--bg), transparent 30%),
+    linear-gradient(to top,    var(--bg), transparent 30%),
+    linear-gradient(to bottom, var(--bg), transparent 30%),
+    radial-gradient(ellipse 74% 80% at 50% 47%, transparent 48%, var(--bg) 100%);
+}
+
+/* ---------- 5. Stats veil (light — softens the video so specs read crisp) ---------- */
+#dark-overlay {
+  position: fixed; inset: 0; z-index: 4;
+  background: var(--bg);
+  opacity: 0; pointer-events: none;
+}
+
+/* ---------- 6. Marquee ---------- */
+.marquee-wrap {
+  position: fixed; top: 50%; left: 0; width: 100%; z-index: 3;
+  transform: translateY(-50%);
+  overflow: hidden; pointer-events: none;
+  opacity: 0;
+}
+.marquee-text {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 13vw; line-height: 1;
+  white-space: nowrap;
+  color: var(--accent);
+  opacity: 0.16;
+  letter-spacing: 0.01em;
+  will-change: transform;
+}
+
+/* ---------- 7. Scroll container & sections ---------- */
+#scroll-container {
+  position: relative;
+  height: 800vh;
+  z-index: 5;
+}
+
+.scroll-section {
+  position: fixed; inset: 0; z-index: 5;
+  display: flex; align-items: center;
+  opacity: 0; visibility: hidden;
+  pointer-events: none;
+}
+.section-inner { max-width: 40vw; will-change: transform, opacity; }
+.section-inner > * { will-change: transform, opacity; }
+
+/* Side-aligned zones — the product owns the centre */
+.align-left  { padding-left: 6vw;  padding-right: 54vw; justify-content: flex-start; }
+.align-right { padding-left: 54vw; padding-right: 6vw;  justify-content: flex-end; }
+.align-left  .section-inner { text-align: left; }
+.align-right .section-inner { text-align: left; }
+
+/* Soft directional scrim keeps text legible over busy frames (not a card) */
+.section-content::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 60vw; z-index: -1;
+  pointer-events: none;
+}
+.align-left.section-content::before {
+  left: 0; background: linear-gradient(90deg, var(--bg) 8%, rgba(247,245,242,0.62) 38%, transparent 100%);
+}
+.align-right.section-content::before {
+  right: 0; background: linear-gradient(270deg, var(--bg) 8%, rgba(247,245,242,0.62) 38%, transparent 100%);
+}
+
+/* Typographic system */
+.section-label {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent);
+  display: inline-block; margin-bottom: 1.6rem;
+}
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  line-height: 1.0;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 110;
+}
+.section-body {
+  margin-top: 1.8rem;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-body);
+  max-width: 30ch;
+}
+
+/* Stats band */
+.section-stats { justify-content: center; }
+.stats-inner { width: min(92vw, 1100px); text-align: center; }
+.stats-label { color: var(--accent); margin-bottom: 3rem; }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2vw;
+}
+.stat { display: flex; flex-direction: column; align-items: center; }
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 1;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+.stat-suffix {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.8rem);
+  color: var(--accent);
+  margin-top: -0.2em;
+}
+.stat-label {
+  margin-top: 1rem;
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--label);
+}
+
+/* CTA */
+.section-cta { justify-content: center; text-align: center; }
+.cta-inner { max-width: 720px; display: flex; flex-direction: column; align-items: center; }
+.cta-inner .section-label { color: var(--accent); }
+.cta-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6.5vw, 6.5rem);
+  line-height: 1.0; letter-spacing: -0.015em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+.cta-note {
+  margin-top: 1.6rem; font-size: 0.95rem; font-weight: 400;
+  letter-spacing: 0.04em; color: var(--ink-body);
+}
+.cta-button {
+  margin-top: 2.4rem; pointer-events: auto;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 1.05rem 2.4rem;
+  background: var(--accent); color: var(--bg);
+  border-radius: 100px;
+  transition: background 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.cta-button:hover { background: var(--accent-bright); transform: translateY(-2px); }
+.cta-subnote {
+  margin-top: 1.6rem; font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--label);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+}
+
+@media (max-width: 768px) {
+  #scroll-container { height: 560vh; }
+  .align-left, .align-right {
+    padding-left: 8vw; padding-right: 8vw;
+    justify-content: center; align-items: flex-end;
+  }
+  .scroll-section { align-items: flex-end; }
+  .section-inner { max-width: 84vw; padding-bottom: 14vh; text-align: left; }
+  /* full-width dark scrim for legibility on small screens */
+  .section-content::before {
+    width: 100vw; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(247,245,242,0.92) 0%, rgba(247,245,242,0.7) 45%, transparent 100%) !important;
+  }
+  .section-body { max-width: 100%; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow { animation: none; }
+}

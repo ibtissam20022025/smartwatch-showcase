@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURÉLIA Méridian — Horology, reimagined in light</title>
+  <meta name="description" content="The AURÉLIA Méridian — a smartwatch finished like a fine timepiece. Grade-5 titanium, sapphire crystal, 36-hour endurance." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F2EA'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='22' fill='%23B07A3B' text-anchor='middle'%3EÆ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 1. Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <span class="loader-brand">AURÉLIA</span>
+      <div id="loader-bar"><span id="loader-bar-fill"></span></div>
+      <span id="loader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- 2. Fixed header -->
+  <header class="site-header">
+    <nav>
+      <a href="#" class="logo">AURÉLIA</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#craft">Craft</a></li>
+          <li><a href="#display">Display</a></li>
+          <li><a href="#specs">Specs</a></li>
+        </ul>
+        <a href="#reserve" class="nav-cta">Reserve</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 3. Hero (standalone) -->
+  <section class="hero-standalone" id="hero">
+    <div class="hero-content">
+      <span class="section-label hero-label">AURÉLIA · Smartwatch</span>
+      <h1 class="hero-heading" aria-label="Méridian">
+        <span class="word">
+          <span class="char">M</span><span class="char">é</span><span class="char">r</span><span class="char">i</span><span class="char">d</span><span class="char">i</span><span class="char">a</span><span class="char">n</span>
+        </span>
+      </h1>
+      <p class="hero-tagline">A smartwatch finished like a fine timepiece.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <span class="scroll-arrow"></span>
+    </div>
+  </section>
+
+  <!-- 4. Canvas -->
+  <div class="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- 4b. Vignette — feathers the video edges into the page -->
+  <div id="vignette"></div>
+
+  <!-- 5. Stats veil (light) -->
+  <div id="dark-overlay"></div>
+
+  <!-- 6. Marquee -->
+  <div class="marquee-wrap" data-scroll-speed="-22" data-enter="38" data-leave="74">
+    <div class="marquee-text">Aurélia — Méridian — Horology Reimagined — Aurélia — Méridian — Horology Reimagined —&nbsp;</div>
+  </div>
+
+  <!-- 7. Scroll container -->
+  <div id="scroll-container">
+
+    <!-- 001 — Craftsmanship -->
+    <section class="scroll-section section-content align-left" id="craft"
+             data-enter="10" data-leave="24" data-animation="fade-up">
+      <div class="section-inner">
+        <span class="section-label">001 / Craftsmanship</span>
+        <h2 class="section-heading">Forged,<br>not assembled.</h2>
+        <p class="section-body">Every Méridian begins as a solid billet of grade-5 titanium, milled over fourteen hours into a single, seamless case. No shortcuts. No seams. Only craft.</p>
+      </div>
+    </section>
+
+    <!-- 002 — Engineering / the exploded view -->
+    <section class="scroll-section section-content align-right"
+             data-enter="27" data-leave="41" data-animation="slide-right">
+      <div class="section-inner">
+        <span class="section-label">002 / Engineering</span>
+        <h2 class="section-heading">Every layer,<br>considered.</h2>
+        <p class="section-body">Beneath the crystal lies a world of precision — a custom sensor array, a machined haptic core, and a logic board engineered to disappear into the wrist.</p>
+      </div>
+    </section>
+
+    <!-- 003 — Display & materials -->
+    <section class="scroll-section section-content align-left" id="display"
+             data-enter="44" data-leave="58" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">003 / Display &amp; Materials</span>
+        <h2 class="section-heading">A face carved<br>from sapphire.</h2>
+        <p class="section-body">An always-on display reaches 2,000 nits, wrapped edge to edge in scratch-proof sapphire crystal that reads true even in full sunlight.</p>
+      </div>
+    </section>
+
+    <!-- 004 — Endurance -->
+    <section class="scroll-section section-content align-right"
+             data-enter="60" data-leave="72" data-animation="scale-up">
+      <div class="section-inner">
+        <span class="section-label">004 / Endurance</span>
+        <h2 class="section-heading">Days,<br>not hours.</h2>
+        <p class="section-body">A redesigned power core delivers up to 36 hours on a single charge, then returns to full in under an hour — built to keep pace with a life in motion.</p>
+      </div>
+    </section>
+
+    <!-- 005 — Stats showcase (dark band) -->
+    <section class="scroll-section section-stats" id="specs"
+             data-enter="74" data-leave="87" data-animation="stagger-up">
+      <div class="stats-inner">
+        <span class="section-label stats-label">005 / Measured by every measure</span>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-number" data-value="2000" data-decimals="0">0</span>
+            <span class="stat-suffix">nits</span>
+            <span class="stat-label">Peak brightness</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="100" data-decimals="0">0</span>
+            <span class="stat-suffix">m</span>
+            <span class="stat-label">Water resistance</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="36" data-decimals="0">0</span>
+            <span class="stat-suffix">hrs</span>
+            <span class="stat-label">Battery life</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="14" data-decimals="0">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Onboard sensors</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 006 — CTA -->
+    <section class="scroll-section section-cta" id="reserve"
+             data-enter="89" data-leave="100" data-animation="clip-reveal" data-persist="true">
+      <div class="cta-inner">
+        <span class="section-label">006 / Reserve</span>
+        <h2 class="cta-heading">Reserve the Méridian.</h2>
+        <p class="cta-note">First Edition — limited to 1,000 numbered pieces.</p>
+        <a href="#" class="cta-button">Pre-order — €1,290</a>
+        <p class="cta-subnote">Ships Spring 2026 · Complimentary engraving · 2-year guarantee</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CDN scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
